@@ -5,18 +5,15 @@ import { createGalleryFilter } from './gallery-filter.mjs';
 import { activateWhenVisible } from './viewport-observer.mjs';
 import { createContactFormPreview } from './contact-form-preview.mjs';
 import { createActiveNavigation } from './active-navigation.mjs';
+import { syncNavbarOnScroll } from './navbar-scroll.mjs';
 
 const reducedMotion = typeof window.matchMedia === 'function'
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============= NAVBAR SCROLL ============= */
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    navbar.classList.add('scrolled');
-  } else {
-    navbar.classList.remove('scrolled');
-  }
+syncNavbarOnScroll({
+  navbar: document.getElementById('navbar'),
+  windowRef: window,
 });
 
 /* ============= MOBILE MENU ============= */
